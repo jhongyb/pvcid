@@ -1,0 +1,21 @@
+    {%extends 'senior/seniorlist.html'%}
+    {%block flter%}
+            {%for i in data%}
+            <tr>
+                <td>{{i.idnumber}}</td>
+                <td>{{i.fullname}}</td>
+                <td>{{i.address}}</td>
+                <td>{{i.birthplace}}</td>
+                <td>{{i.dateofbirth}}</td>
+                <td>{{i.sex}}</td>
+                <td>{{i.dateissue}}</td>
+                <td>
+                    <a href="{%url 'seniordelete' pk=i.idnumber%}" class="btn btn-danger btn-sm">Del</a>
+                    <a href="{%url 'seniorupdate' pk=i.idnumber%}" class="btn btn-success btn-sm" >Upd</a>
+                    <a href="{%url 'seniorcamera' pk=i.idnumber%}" class="btn btn-secondary btn-sm">Camera</a>
+                    <a href="{%url 'viewseniorid' pk=i.idnumber%}" class="btn btn-secondary btn-sm" target="_blank">View</a>
+                    <a href="{%url 'viewseniora4' pk=i.idnumber%}" class="btn btn-secondary btn-sm" target="_blank">View A4</a>
+                </td>
+            </tr>
+        {%endfor%}
+    {%endblock%}

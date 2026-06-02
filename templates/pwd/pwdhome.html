@@ -1,0 +1,24 @@
+    {%extends 'base.html'%}
+    {%block main%}
+    <div style="display: grid;grid-template-columns: 15% 85%;">
+        <div class="div" style="height: 1000px;">
+            <ul>
+                <li class="nav-item"><a class="nav-link" href="{%url 'pwdnew'%}">New PWD ID</a></li>
+                <li class="nav-item"><a class="nav-link" href="{%url 'pwdlist'%}">PWD List</a></li>
+            </ul>
+        </div>
+        <div class="div" style="padding: 10px;" >
+            PERSON WITH DISABILITY
+            <hr>
+             {%block pwd%}
+             {%endblock%}
+        </div>
+
+    </div>
+    <style>
+        ul li{list-style: None;}
+        .div{border: 1px solid teal;margin: 10px;}
+        .div ul li:Hover{background-color: gray;}
+        .div ul{margin: 0;padding: 0;}
+    </style>
+    {%endblock%}

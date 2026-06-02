@@ -1,0 +1,61 @@
+    {%extends 'senior/seniorhome.html'%}
+    {%block senior%}
+    {% load crispy_forms_tags %}
+    <div class="container" style="width: 50%;margin: auto;padding: 20px;border: 1px solid red;margin-top: 5%;">
+        <form action="" method="post" enctype="multipart/form-data">
+            {%csrf_token%}
+            <div class="row">
+                <div class="col-2">
+                      {{form.idnumber|as_crispy_field}}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                      {{form.fullname|as_crispy_field}}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                      {{form.address|as_crispy_field}}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                      {{form.birthplace|as_crispy_field}}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                      {{form.dateofbirth|as_crispy_field}}
+                </div>
+                <div class="col">
+                      {{form.sex|as_crispy_field}}
+                </div>
+                <div class="col">
+                      {{form.dateissue|as_crispy_field}}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    {{form.photo|as_crispy_field}}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    {{form.signature|as_crispy_field}}
+                </div>
+            </div>
+          
+            <div class="row mt-5" >
+                <div class="col">
+                    <button class="btn btn-primary" type="submit">Submit</button>
+                    <button class="btn btn-success" type="reset">Reset</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <style>
+        .row{margin-top: 5px;}
+    </style>
+    {%endblock%}

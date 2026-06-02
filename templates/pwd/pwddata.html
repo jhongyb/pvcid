@@ -1,0 +1,17 @@
+
+            {%for i in data%}
+            <tr>
+                <td>{{i.idnumber}}</td>
+                <td>{{i.fullname}}</td>
+                <td>{{i.address}}</td>
+                <td>{{i.disability}}</td>
+                <td>{{i.dateofbirth}}</td>
+                <td>{{i.sex}}</td>
+                <td>
+                    <a href="{%url 'pwddelete' pk=i.idnumber%}" class="btn btn-danger btn-sm">Del</a>
+                    <a href="{%url 'pwdupdate' pk=i.idnumber%}" class="btn btn-success btn-sm" >Upd</a>
+                    <a href="{%url 'unified' pk=i.id%}" class="btn btn-secondary btn-sm" target="_blank">Unified ID</a>
+                    <a href="{%url 'viewPwda4' pk=i.idnumber%}" class="btn btn-secondary btn-sm" target="_blank">View ID</a>
+                </td>
+            </tr>
+            {%endfor%}

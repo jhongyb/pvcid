@@ -1,0 +1,28 @@
+
+{% load bootstrap5 %}
+{% bootstrap_css %}
+{% bootstrap_javascript %}
+
+<h1>LIST OF IDENTIFICATION CARD</h1>
+<table class="table table-bordered">
+    <thead style="text-align: center;">
+        <th>ID Number</th>
+        <th>Name</th>
+        <th>Office</th>
+        <th>Position</th>
+        <th>Photo</th>
+        <th>Signature</th>
+    </thead>
+    <tbody>
+        {%for i in data%}
+        <tr>
+            <td>{{i.idno}}</td>
+            <td>{{i.lastname}}, {{i.firstname}} {{i.middlename}} {{i.extname}}</td>
+            <td>{{i.office}}</td>
+            <td>{{i.position}}</td>
+            <td>{%if i.photo%} ✓ {%else%} x {%endif%}</td>
+            <td>{%if i.signature%} ✓ {%else%} x {%endif%}</td>
+        </tr>
+        {%endfor%}
+    </tbody>
+</table>

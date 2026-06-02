@@ -1,0 +1,45 @@
+    {%extends 'senior/seniorhome.html'%}
+    {%block senior%}
+    <div class="container" style="width: 40%;margin: auto;padding: 20px;border: 1px solid red;margin-top: 10%;">
+    <h2 style="text-align: center;">Photo Capture</h2>
+    <input type="text" class="form-control"  value="{{data.idnumber}}" id="idnumber">
+    <br>
+        <center>
+    <video id="webcam" autoplay playsinline width="400" height="300"></video>
+    <br>
+
+    <button id="snap" class="btn btn-secondary">Take Photo</button>
+    </center>
+    <canvas id="canvas" width="300" height="400" style="display:none;"></canvas>
+
+    <script>
+        const video = document.getElementById('webcam');
+        const canvas = document.getElementById('canvas');
+        const snap = document.getElementById('snap');
+        
+
+        // Start Webcam
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(stream => { video.srcObject = stream; });
+
+        snap.addEventListener('click', () => {
+            const idnumber = document.getElementById('idnumber');
+            const context = canvas.getContext('2d');
+            context.drawImage(video, 0, 0, 300, 400);
+            const dataURL = canvas.toDataURL('image/jpg');
+            
+
+            // Send to Django
+            fetch('/save-image/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': '{{ csrf_token }}'
+                },
+                body: JSON.stringify({ image: dataURL, idnum:idnumber.value })
+            })
+            .then(res => res.json())
+            .then(data => alert("Image Capture Save: " + idnumber.value));
+        });
+    </script>
+    {%endblock%}

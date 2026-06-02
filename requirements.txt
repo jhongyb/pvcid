@@ -1,0 +1,13 @@
+asgiref==3.11.0
+beautifulsoup4==4.14.3
+charset-normalizer==3.4.4
+crispy-bootstrap5==2025.6
+Django==4.2.27
+django-bootstrap-v5==1.0.11
+django-crispy-forms==2.5
+pillow==12.1.0
+reportlab==4.4.7
+soupsieve==2.8.1
+sqlparse==0.5.5
+typing_extensions==4.15.0
+tzdata==2025.3

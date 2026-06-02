@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>BICMS</title>
+</head>
+{% load bootstrap5 %}
+{% bootstrap_css %}
+{% bootstrap_javascript %}
+
+
+<body>
+<nav class="navbar navbar-expand-sm navbar-dark" style="background-color: teal;"> 
+        <div class="container-fluid">
+        
+            <a class="navbar-brand">
+                <!-- <img src="" alt="Avatar Logo" style="width:40px;" class="rounded-pill">  -->
+                BAGUMBAYAN IDENTIFICATION CARD MANAGEMENT SYSTEM
+            </a>
+        </div>
+
+        <div class="container-fluid justify-content-end">
+            {%if user.is_authenticated %}
+            <span class="nav-text">Welcome! {{user}} </span>
+            <a class="nav-text" href="">Logout</a>
+            {%else%}
+            <a class="nav-text" href="">Login</a>
+            {%endif%}
+        </div>
+
+</nav>
+
+    <ul class="nav nav-tabs">
+        <li class="nav-item"><a class="nav-link" href="/senior">Senior Citizen</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'pwdhome' %}">Person w/ Disability</a></li>
+        <li class="nav-item"><a class="nav-link" href="{%url 'jo_home'%}">Job Order Employee</a></li>
+        <li class="nav-item"><a class="nav-link" href="{%url 'regular_home'%}">Regular Employee</a></li>
+    </ul>
+
+
+<div>
+
+{%block main%}
+
+
+{%endblock%}
+</div>
+</body>
+<style>
+    .nav-text{color: white; text-decoration: none;margin-right: 10px;}
+    .nav-text:hover{color: white;text-decoration: underline;}
+    .nav-link:hover{color: teal;text-decoration: underline;}
+    .ht{padding:10px;background-color:teal;color: white;}
+    .sidebar .nav-item{list-style: none;padding: 3px;}
+    label{color: teal;}
+    .form-control,.form-select{font-weight: bolder;color: blue;}
+</style>
+</html>

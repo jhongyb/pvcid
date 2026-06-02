@@ -1,0 +1,66 @@
+    {%extends 'jo/johome.html'%}
+    {%block jo%}
+    {% load crispy_forms_tags %}
+    <div class="container" style="width: 80%;margin: auto;padding: 10px;border: 1px solid red;margin-top: 2%;">
+        <form  method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-2">{{form.idno|as_crispy_field}}</div>
+            </div>
+            <div class="row">
+                <div class="col">{{form.lastname|as_crispy_field}}</div>
+                <div class="col">{{form.firstname|as_crispy_field}}</div>
+                <div class="col">{{form.middlename|as_crispy_field}}</div>
+                <div class="col">{{form.extname|as_crispy_field}}</div>
+            </div>
+            <div class="row">
+                <div class="col">{{form.position|as_crispy_field}}</div>
+                <div class="col">{{form.office|as_crispy_field}}</div>
+            </div>
+    
+            <div class="row">
+                <div class="col">{{form.birthday|as_crispy_field}}</div>
+                <div class="col">{{form.sex|as_crispy_field}}</div>
+            </div>
+            <div class="row">
+                <div class="col">{{form.birthplace|as_crispy_field}}</div>
+            </div>
+            <div class="row">
+                <div class="col">{{form.gsis|as_crispy_field}}</div>
+                <div class="col">{{form.philhealth|as_crispy_field}}</div>
+                <div class="col">{{form.tin|as_crispy_field}}</div>
+                <div class="col">{{form.pagibig|as_crispy_field}}</div>
+            </div>
+
+            <div class="row">
+                <div class="col">{{form.sss|as_crispy_field}}</div>
+                <div class="col">{{form.philsys|as_crispy_field}}</div>
+                <div class="col">{{form.blood|as_crispy_field}}</div>
+                <div class="col">{{form.contact|as_crispy_field}}</div>
+            </div>
+            <p>In case of emergency please notify</p>
+            <div class="row">
+                <div class="col-3">{{form.icoe|as_crispy_field}}</div>
+                <div class="col">{{form.icoe_address|as_crispy_field}}</div>
+                <div class="col-2">{{form.icoe_contact|as_crispy_field}}</div>
+            </div>
+            <div class="row">
+                <div class="col">{{form.dateissue|as_crispy_field}}</div>
+                <div class="col">{{form.valid|as_crispy_field}}</div>
+                <div class="col">{{form.photo|as_crispy_field}}</div>
+                <div class="col">{{form.signature|as_crispy_field}}</div>
+            </div>
+         
+            <div class="row">
+                <div class="col">
+                    <button type="submit" class="btn btn-primary"> Submit</button>
+                    <button type="reset" class="btn btn-primary"> Reset</button>
+                </div>
+            </div>
+
+        </form>
+    </div>
+    <style>
+        .row{margin-top: 5px;}
+    </style>
+    {%endblock%}
