@@ -22,5 +22,5 @@ urlpatterns = [
     path('',include('senior.urls')),
     path('pwd/',include('pwds.urls')),
     path('joborder/',include('joborder.urls')),
-    path('regular/',include('regular.urls')),
+     path('regular/',include('regular.urls')),
 ]

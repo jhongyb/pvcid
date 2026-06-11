@@ -116,7 +116,7 @@ def regular_a4(request,pk):
             pass
 
         try:
-            # p.setFillAlpha(0.7)
+            p.setFillAlpha(0.5)
             p.drawImage(os.path.join(settings.MEDIA_ROOT,str(i.signature)),31,682,90,20)
             
         except:
@@ -282,15 +282,6 @@ def regular_arta(request,pk):
     # stext(p,180,650,1,.5,str(i.idno),15)
     try:
             p.drawImage(os.path.join(settings.MEDIA_ROOT,str(i.photo)),101.56,625,95,111.5)
-            # photo=os.path.join(settings.MEDIA_ROOT,str(i.photo))
-            # img=Image.open(photo)
-            # mask=Image.new('L',img.size,0)
-            # draw=ImageDraw.Draw(mask)
-            # draw.ellipse((0,0)+img.size,fill=1000)
-            # cimg=os.path.join(settings.MEDIA_ROOT,str('temp/temp.png'))
-            # img.putalpha(mask)
-            # img.save(cimg)
-            # p.drawImage(cimg,47,635,width=108,height=116,mask='auto')
     except:
             pass
     
@@ -373,15 +364,7 @@ def regular_arta(request,pk):
     p.setFillColor("#FFFFFF")
     # stext(p,440,650,1,.5,str(i.idno),15)
     try:
-            photo=os.path.join(settings.MEDIA_ROOT,str(i.photo))
-            img=Image.open(photo)
-            mask=Image.new('L',img.size,0)
-            draw=ImageDraw.Draw(mask)
-            draw.ellipse((0,0)+img.size,fill=1000)
-            cimg=os.path.join(settings.MEDIA_ROOT,str('temp/temp.png'))
-            img.putalpha(mask)
-            img.save(cimg)
-            p.drawImage(cimg,307,635,width=108,height=116,mask='auto')
+            p.drawImage(os.path.join(settings.MEDIA_ROOT,str(i.photo)),361.5,625,95,111.5)
     except:
             pass
 

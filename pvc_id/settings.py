@@ -26,9 +26,7 @@ SECRET_KEY = 'django-insecure-!h_ldn8z_55-1_@jrh)di%bjl$j^%inda+k5fqgkj)*a^gvk3f
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['192.168.45.165','192.168.0.113',
-                 '127.0.0.1','192.168.0.112','192.168.100.46',
-                 '192.168.0.116','localhost','192.168.100.47',]
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -40,8 +38,10 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'bootstrap4',
     'bootstrap5',
     'crispy_forms',
+    'crispy_bootstrap4',
     'crispy_bootstrap5',
     'senior',
     'pwds',
